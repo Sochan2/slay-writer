@@ -16,7 +16,7 @@ function CheckIcon() {
       viewBox="0 0 16 16"
       fill="none"
       aria-hidden="true"
-      className="shrink-0 text-amber-400"
+      className="shrink-0 text-[#3B5BA9]"
     >
       <path
         d="M3 8l3.5 3.5L13 4"
@@ -55,20 +55,20 @@ export default function PricingPage() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-black">
+    <div className="flex min-h-screen flex-col bg-[#FAF8FF]">
       <Navbar />
 
       <main className="flex-1 px-6 py-20 lg:px-10">
         <div className="mx-auto max-w-4xl">
           {/* Header */}
           <div className="mb-14 text-center">
-            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-amber-400">
+            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#3B5BA9]">
               Simple pricing
             </p>
-            <h1 className="text-4xl font-bold text-white sm:text-5xl">
+            <h1 className="text-4xl font-bold text-[#1A1B21] sm:text-5xl">
               Start free. Upgrade when ready.
             </h1>
-            <p className="mt-4 text-lg text-zinc-400">
+            <p className="mt-4 text-lg text-[#585E71]">
               No commitment. Cancel any time.
             </p>
           </div>
@@ -77,16 +77,16 @@ export default function PricingPage() {
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 sm:items-start">
 
             {/* Free plan */}
-            <MagicCard className="rounded-2xl border border-zinc-800 bg-zinc-900 p-8">
+            <MagicCard gradientColor="#3B5BA9" className="rounded-2xl border border-[#1F428F]/10 bg-white p-8">
               <div className="mb-6">
-                <p className="text-sm font-semibold uppercase tracking-widest text-zinc-500">
+                <p className="text-sm font-semibold uppercase tracking-widest text-[#757780]">
                   Free
                 </p>
                 <div className="mt-3 flex items-end gap-1">
-                  <span className="text-5xl font-bold text-white">$0</span>
-                  <span className="mb-1.5 text-sm text-zinc-500">/month</span>
+                  <span className="text-5xl font-bold text-[#1A1B21]">$0</span>
+                  <span className="mb-1.5 text-sm text-[#757780]">/month</span>
                 </div>
-                <p className="mt-3 text-sm text-zinc-400">
+                <p className="mt-3 text-sm text-[#585E71]">
                   Perfect for trying SLAY Writer out.
                 </p>
               </div>
@@ -98,7 +98,7 @@ export default function PricingPage() {
                   "Copy-to-clipboard",
                   "All optional fields (numbers, goal…)",
                 ].map((feat) => (
-                  <li key={feat} className="flex items-start gap-2.5 text-sm text-zinc-300">
+                  <li key={feat} className="flex items-start gap-2.5 text-sm text-[#45464F]">
                     <CheckIcon />
                     {feat}
                   </li>
@@ -107,7 +107,7 @@ export default function PricingPage() {
 
               <Link
                 href="/generate"
-                className="block w-full rounded-xl border border-zinc-700 py-3 text-center text-sm font-semibold text-zinc-200 transition-colors hover:border-zinc-500 hover:text-white"
+                className="block w-full rounded-xl border border-[#1F428F]/15 py-3 text-center text-sm font-semibold text-[#1A1B21] transition-colors hover:border-[#1F428F]/35 hover:text-[#1A1B21]"
               >
                 Start for free
               </Link>
@@ -115,31 +115,31 @@ export default function PricingPage() {
 
             {/* Pro plan */}
             <ShineBorder
-              color={["#FBBF24", "#F59E0B", "#D97706"]}
+              color={["#3B5BA9", "#1F428F", "#4FD8EB"]}
               duration={6}
               borderWidth={2}
-              className="relative bg-zinc-900 shadow-2xl shadow-amber-400/10"
+              className="relative bg-white shadow-2xl shadow-[#3B5BA9]/10"
             >
               {/* BorderBeam animation */}
-              <BorderBeam duration={8} colorFrom="#FBBF24" colorTo="#F97316" />
+              <BorderBeam duration={8} colorFrom="#3B5BA9" colorTo="#4FD8EB" />
 
               {/* Most Popular badge */}
               <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 z-20">
-                <span className="rounded-full bg-amber-400 px-4 py-1 text-xs font-bold text-black">
+                <span className="rounded-full bg-[#3B5BA9] px-4 py-1 text-xs font-bold text-white">
                   MOST POPULAR
                 </span>
               </div>
 
               <div className="p-8">
                 <div className="mb-6">
-                  <p className="text-sm font-semibold uppercase tracking-widest text-amber-400">
+                  <p className="text-sm font-semibold uppercase tracking-widest text-[#3B5BA9]">
                     Pro
                   </p>
                   <div className="mt-3 flex items-end gap-1">
-                    <span className="text-5xl font-bold text-white">$9</span>
-                    <span className="mb-1.5 text-sm text-zinc-400">/month</span>
+                    <span className="text-5xl font-bold text-[#1A1B21]">$9</span>
+                    <span className="mb-1.5 text-sm text-[#585E71]">/month</span>
                   </div>
-                  <p className="mt-3 text-sm text-zinc-400">
+                  <p className="mt-3 text-sm text-[#585E71]">
                     7-day free trial · card required · cancel any time
                   </p>
                 </div>
@@ -154,7 +154,7 @@ export default function PricingPage() {
                     "Priority support",
                     "Early access to new features",
                   ].map((feat) => (
-                    <li key={feat} className="flex items-start gap-2.5 text-sm text-zinc-300">
+                    <li key={feat} className="flex items-start gap-2.5 text-sm text-[#45464F]">
                       <CheckIcon />
                       {feat}
                     </li>
@@ -162,7 +162,7 @@ export default function PricingPage() {
                 </ul>
 
                 {error && (
-                  <p className="mb-4 rounded-lg border border-red-800 bg-red-950/50 px-3 py-2 text-xs text-red-400">
+                  <p className="mb-4 rounded-lg border border-red-200 bg-red-50/50 px-3 py-2 text-xs text-red-600">
                     {error}
                   </p>
                 )}
@@ -170,7 +170,7 @@ export default function PricingPage() {
                 <button
                   onClick={startTrial}
                   disabled={loading}
-                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-amber-400 py-3 text-sm font-bold text-black shadow-lg shadow-amber-400/25 transition-all hover:bg-amber-300 disabled:cursor-not-allowed disabled:opacity-60"
+                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#3B5BA9] py-3 text-sm font-bold text-white shadow-lg shadow-[#3B5BA9]/25 transition-all hover:bg-[#1F428F] disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {loading ? (
                     <>
@@ -184,7 +184,7 @@ export default function PricingPage() {
                     "Start Free Trial →"
                   )}
                 </button>
-                <p className="mt-3 text-center text-xs text-zinc-500">
+                <p className="mt-3 text-center text-xs text-[#757780]">
                   $9/month after 7-day trial. Cancel any time.
                 </p>
               </div>
@@ -193,8 +193,8 @@ export default function PricingPage() {
           </div>
 
           {/* FAQ */}
-          <div className="mt-16 border-t border-zinc-800 pt-14">
-            <h2 className="mb-8 text-center text-2xl font-bold text-white">
+          <div className="mt-16 border-t border-[#1F428F]/10 pt-14">
+            <h2 className="mb-8 text-center text-2xl font-bold text-[#1A1B21]">
               Common questions
             </h2>
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
@@ -216,9 +216,9 @@ export default function PricingPage() {
                   a: "You'll see an upgrade prompt. Your existing posts are always yours to keep.",
                 },
               ].map(({ q, a }) => (
-                <div key={q} className="rounded-xl border border-zinc-800 bg-zinc-900 p-6">
-                  <p className="mb-2 font-semibold text-white">{q}</p>
-                  <p className="text-sm leading-relaxed text-zinc-400">{a}</p>
+                <div key={q} className="rounded-xl border border-[#1F428F]/10 bg-white p-6">
+                  <p className="mb-2 font-semibold text-[#1A1B21]">{q}</p>
+                  <p className="text-sm leading-relaxed text-[#585E71]">{a}</p>
                 </div>
               ))}
             </div>
@@ -226,7 +226,7 @@ export default function PricingPage() {
         </div>
       </main>
 
-      <footer className="border-t border-zinc-800 bg-black py-6 text-center text-xs text-zinc-500">
+      <footer className="border-t border-[#1F428F]/10 bg-[#FAF8FF] py-6 text-center text-xs text-[#757780]">
         © {new Date().getFullYear()} SLAY Writer · Payments secured by Stripe
       </footer>
     </div>

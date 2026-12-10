@@ -13,8 +13,8 @@
 }
 
 :root {
-  --background: #000000;
-  --foreground: #f4f4f5;
+  --background: #FAF8FF;      /* Classic Indigo surface */
+  --foreground: #1A1B21;      /* ink */
 
   /* Brand palette */
   --color-main-1: #E68435;

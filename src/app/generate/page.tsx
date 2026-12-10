@@ -257,16 +257,16 @@ export default function GeneratePage() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-zinc-950">
+    <div className="flex min-h-screen flex-col bg-[#FAF8FF]">
       <Navbar />
 
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-10 sm:px-6 lg:px-8">
         {/* Page header */}
         <div className="mb-8">
-          <h1 className="text-2xl font-bold text-white sm:text-3xl">
+          <h1 className="text-2xl font-bold text-[#1A1B21] sm:text-3xl">
             Generate LinkedIn Posts
           </h1>
-          <p className="mt-2 text-sm text-zinc-400">
+          <p className="mt-2 text-sm text-[#585E71]">
             Fill in the four fields below. AI will craft two SLAY-framework
             posts — one authoritative, one human.
           </p>
@@ -277,16 +277,16 @@ export default function GeneratePage() {
           {/* Progress bar */}
           <div className="mb-6">
             <div className="mb-2 flex items-center justify-between">
-              <span className="text-xs font-medium text-zinc-400">
+              <span className="text-xs font-medium text-[#585E71]">
                 Step {mobileStep + 1} of {FIELDS.length}
               </span>
-              <span className="text-xs text-zinc-600">
+              <span className="text-xs text-[#A0A3B1]">
                 {Math.round(((mobileStep + 1) / FIELDS.length) * 100)}%
               </span>
             </div>
-            <div className="h-1 w-full rounded-full bg-zinc-800">
+            <div className="h-1 w-full rounded-full bg-[#EEF0FA]">
               <div
-                className="h-1 rounded-full bg-amber-400 transition-all duration-300"
+                className="h-1 rounded-full bg-[#3B5BA9] transition-all duration-300"
                 style={{ width: `${((mobileStep + 1) / FIELDS.length) * 100}%` }}
               />
             </div>
@@ -295,18 +295,18 @@ export default function GeneratePage() {
           {/* Step card */}
           <div
             key={stepKey}
-            className={`quiz-slide-${slideDir} flex min-h-[60vh] flex-col rounded-2xl border border-zinc-800 bg-zinc-900 p-6`}
+            className={`quiz-slide-${slideDir} flex min-h-[60vh] flex-col rounded-2xl border border-[#1F428F]/10 bg-white p-6`}
           >
             {/* Question */}
             <div className="mb-6 flex-shrink-0">
-              <p className="mb-1 text-xs font-semibold uppercase tracking-widest text-amber-400">
+              <p className="mb-1 text-xs font-semibold uppercase tracking-widest text-[#3B5BA9]">
                 Question {mobileStep + 1}
               </p>
-              <h2 className="text-2xl font-bold leading-snug text-white">
+              <h2 className="text-2xl font-bold leading-snug text-[#1A1B21]">
                 {FIELDS[mobileStep].label}
               </h2>
               {FIELDS[mobileStep].hint && (
-                <p className="mt-2 text-sm text-zinc-400">
+                <p className="mt-2 text-sm text-[#585E71]">
                   {FIELDS[mobileStep].hint}
                 </p>
               )}
@@ -323,7 +323,7 @@ export default function GeneratePage() {
                   placeholder={FIELDS[mobileStep].placeholder}
                   rows={6}
                   autoFocus
-                  className="flex-1 w-full resize-none rounded-xl border border-zinc-700 bg-zinc-800 px-4 py-3 text-base text-zinc-100 placeholder-zinc-500 transition-colors focus:border-amber-400 focus:bg-zinc-700 focus:outline-none focus:ring-2 focus:ring-amber-400/20"
+                  className="flex-1 w-full resize-none rounded-xl border border-[#1F428F]/15 bg-[#EEF0FA] px-4 py-3 text-base text-[#1A1B21] placeholder-[#757780] transition-colors focus:border-[#3B5BA9] focus:bg-[#DBE1FF] focus:outline-none focus:ring-2 focus:ring-[#3B5BA9]/20"
                 />
               ) : (
                 <input
@@ -334,15 +334,15 @@ export default function GeneratePage() {
                   onChange={handleChange}
                   placeholder={FIELDS[mobileStep].placeholder}
                   autoFocus
-                  className="w-full rounded-xl border border-zinc-700 bg-zinc-800 px-4 py-3 text-base text-zinc-100 placeholder-zinc-500 transition-colors focus:border-amber-400 focus:bg-zinc-700 focus:outline-none focus:ring-2 focus:ring-amber-400/20"
+                  className="w-full rounded-xl border border-[#1F428F]/15 bg-[#EEF0FA] px-4 py-3 text-base text-[#1A1B21] placeholder-[#757780] transition-colors focus:border-[#3B5BA9] focus:bg-[#DBE1FF] focus:outline-none focus:ring-2 focus:ring-[#3B5BA9]/20"
                 />
               )}
               <div className="mt-1.5 text-right">
                 <span
                   className={`text-xs tabular-nums ${
                     form[FIELDS[mobileStep].key].length > MAX_LENGTH * 0.9
-                      ? "text-amber-400"
-                      : "text-zinc-600"
+                      ? "text-[#3B5BA9]"
+                      : "text-[#A0A3B1]"
                   }`}
                 >
                   {form[FIELDS[mobileStep].key].length}/{MAX_LENGTH}
@@ -356,7 +356,7 @@ export default function GeneratePage() {
                 <button
                   type="button"
                   onClick={goBack}
-                  className="flex items-center gap-1.5 rounded-xl border border-zinc-700 bg-zinc-800 px-5 py-3 text-sm font-medium text-zinc-300 transition-colors hover:border-zinc-600 hover:text-white"
+                  className="flex items-center gap-1.5 rounded-xl border border-[#1F428F]/15 bg-[#EEF0FA] px-5 py-3 text-sm font-medium text-[#45464F] transition-colors hover:border-[#1F428F]/25 hover:text-[#1A1B21]"
                 >
                   <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                     <path d="M10 3L5 8l5 5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
@@ -372,7 +372,7 @@ export default function GeneratePage() {
                   type="button"
                   onClick={goNext}
                   disabled={form[FIELDS[mobileStep].key].trim().length === 0}
-                  className="flex items-center gap-1.5 rounded-xl bg-amber-400 px-6 py-3 text-sm font-semibold text-black transition-all hover:bg-amber-500 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="flex items-center gap-1.5 rounded-xl bg-[#3B5BA9] px-6 py-3 text-sm font-semibold text-white transition-all hover:bg-[#1F428F] disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   Next
                   <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -384,7 +384,7 @@ export default function GeneratePage() {
                   type="button"
                   onClick={generatePosts}
                   disabled={loading || !isFormValid}
-                  className="flex items-center gap-2 rounded-xl bg-amber-400 px-6 py-3 text-sm font-semibold text-black transition-all hover:bg-amber-500 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="flex items-center gap-2 rounded-xl bg-[#3B5BA9] px-6 py-3 text-sm font-semibold text-white transition-all hover:bg-[#1F428F] disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   {loading ? (
                     <>
@@ -403,7 +403,7 @@ export default function GeneratePage() {
         </div>
 
         {/* Form card */}
-        <div className="hidden md:block rounded-2xl border border-zinc-800 bg-zinc-900 p-6 shadow-sm sm:p-8">
+        <div className="hidden md:block rounded-2xl border border-[#1F428F]/10 bg-white p-6 shadow-sm sm:p-8">
           <form onSubmit={(e) => { e.preventDefault(); generatePosts(); }} noValidate>
             {/* Top row: 2 columns on sm+ */}
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
@@ -412,18 +412,18 @@ export default function GeneratePage() {
                   <div className="mb-1.5 flex items-baseline justify-between">
                     <label
                       htmlFor={field.key}
-                      className="text-sm font-medium text-zinc-200"
+                      className="text-sm font-medium text-[#1A1B21]"
                     >
                       {field.label}
-                      <span className="ml-1 text-red-500" aria-hidden="true">
+                      <span className="ml-1 text-red-600" aria-hidden="true">
                         *
                       </span>
                     </label>
                     <span
                       className={`text-xs tabular-nums ${
                         form[field.key].length > MAX_LENGTH * 0.9
-                          ? "text-amber-400"
-                          : "text-zinc-500"
+                          ? "text-[#3B5BA9]"
+                          : "text-[#757780]"
                       }`}
                     >
                       {form[field.key].length}/{MAX_LENGTH}
@@ -437,9 +437,9 @@ export default function GeneratePage() {
                     onChange={handleChange}
                     placeholder={field.placeholder}
                     required
-                    className="w-full rounded-xl border border-zinc-700 bg-zinc-800 px-4 py-2.5 text-sm text-zinc-100 placeholder-zinc-500 transition-colors focus:border-amber-400 focus:bg-zinc-700 focus:outline-none focus:ring-2 focus:ring-amber-400/20"
+                    className="w-full rounded-xl border border-[#1F428F]/15 bg-[#EEF0FA] px-4 py-2.5 text-sm text-[#1A1B21] placeholder-[#757780] transition-colors focus:border-[#3B5BA9] focus:bg-[#DBE1FF] focus:outline-none focus:ring-2 focus:ring-[#3B5BA9]/20"
                   />
-                  <p className="mt-1 text-xs text-zinc-500">{field.hint}</p>
+                  <p className="mt-1 text-xs text-[#757780]">{field.hint}</p>
                 </div>
               ))}
             </div>
@@ -451,18 +451,18 @@ export default function GeneratePage() {
                   <div className="mb-1.5 flex items-baseline justify-between">
                     <label
                       htmlFor={field.key}
-                      className="text-sm font-medium text-zinc-200"
+                      className="text-sm font-medium text-[#1A1B21]"
                     >
                       {field.label}
-                      <span className="ml-1 text-red-500" aria-hidden="true">
+                      <span className="ml-1 text-red-600" aria-hidden="true">
                         *
                       </span>
                     </label>
                     <span
                       className={`text-xs tabular-nums ${
                         form[field.key].length > MAX_LENGTH * 0.9
-                          ? "text-amber-400"
-                          : "text-zinc-500"
+                          ? "text-[#3B5BA9]"
+                          : "text-[#757780]"
                       }`}
                     >
                       {form[field.key].length}/{MAX_LENGTH}
@@ -476,16 +476,16 @@ export default function GeneratePage() {
                     placeholder={field.placeholder}
                     rows={5}
                     required
-                    className="w-full resize-none rounded-xl border border-zinc-700 bg-zinc-800 px-4 py-2.5 text-sm text-zinc-100 placeholder-zinc-500 transition-colors focus:border-amber-400 focus:bg-zinc-700 focus:outline-none focus:ring-2 focus:ring-amber-400/20"
+                    className="w-full resize-none rounded-xl border border-[#1F428F]/15 bg-[#EEF0FA] px-4 py-2.5 text-sm text-[#1A1B21] placeholder-[#757780] transition-colors focus:border-[#3B5BA9] focus:bg-[#DBE1FF] focus:outline-none focus:ring-2 focus:ring-[#3B5BA9]/20"
                   />
-                  <p className="mt-1 text-xs text-zinc-500">{field.hint}</p>
+                  <p className="mt-1 text-xs text-[#757780]">{field.hint}</p>
                 </div>
               ))}
             </div>
 
             {/* Optional fields */}
-            <div className="mt-6 border-t border-zinc-800 pt-6">
-              <p className="mb-4 text-xs font-semibold uppercase tracking-widest text-zinc-500">
+            <div className="mt-6 border-t border-[#1F428F]/10 pt-6">
+              <p className="mb-4 text-xs font-semibold uppercase tracking-widest text-[#757780]">
                 Optional{" "}
                 <span className="font-normal normal-case tracking-normal">
                   — adds context for stronger posts
@@ -497,15 +497,15 @@ export default function GeneratePage() {
                   <div className="mb-1.5 flex items-baseline justify-between">
                     <label
                       htmlFor="numbers"
-                      className="text-sm font-medium text-zinc-200"
+                      className="text-sm font-medium text-[#1A1B21]"
                     >
                       Any specific numbers or results?
                     </label>
                     <span
                       className={`text-xs tabular-nums ${
                         form.numbers.length > MAX_LENGTH * 0.9
-                          ? "text-amber-400"
-                          : "text-zinc-500"
+                          ? "text-[#3B5BA9]"
+                          : "text-[#757780]"
                       }`}
                     >
                       {form.numbers.length}/{MAX_LENGTH}
@@ -518,9 +518,9 @@ export default function GeneratePage() {
                     value={form.numbers}
                     onChange={handleChange}
                     placeholder="e.g. 3 months, 10x faster, saved $500"
-                    className="w-full rounded-xl border border-zinc-700 bg-zinc-800 px-4 py-2.5 text-sm text-zinc-100 placeholder-zinc-500 transition-colors focus:border-amber-400 focus:bg-zinc-700 focus:outline-none focus:ring-2 focus:ring-amber-400/20"
+                    className="w-full rounded-xl border border-[#1F428F]/15 bg-[#EEF0FA] px-4 py-2.5 text-sm text-[#1A1B21] placeholder-[#757780] transition-colors focus:border-[#3B5BA9] focus:bg-[#DBE1FF] focus:outline-none focus:ring-2 focus:ring-[#3B5BA9]/20"
                   />
-                  <p className="mt-1 text-xs text-zinc-500">
+                  <p className="mt-1 text-xs text-[#757780]">
                     Stats and proof points strengthen credibility.
                   </p>
                 </div>
@@ -530,15 +530,15 @@ export default function GeneratePage() {
                   <div className="mb-1.5 flex items-baseline justify-between">
                     <label
                       htmlFor="frustration"
-                      className="text-sm font-medium text-zinc-200"
+                      className="text-sm font-medium text-[#1A1B21]"
                     >
                       What frustrated or surprised you about this topic?
                     </label>
                     <span
                       className={`text-xs tabular-nums ${
                         form.frustration.length > MAX_LENGTH * 0.9
-                          ? "text-amber-400"
-                          : "text-zinc-500"
+                          ? "text-[#3B5BA9]"
+                          : "text-[#757780]"
                       }`}
                     >
                       {form.frustration.length}/{MAX_LENGTH}
@@ -551,9 +551,9 @@ export default function GeneratePage() {
                     onChange={handleChange}
                     placeholder="e.g. Everyone told me X but actually Y"
                     rows={3}
-                    className="w-full resize-none rounded-xl border border-zinc-700 bg-zinc-800 px-4 py-2.5 text-sm text-zinc-100 placeholder-zinc-500 transition-colors focus:border-amber-400 focus:bg-zinc-700 focus:outline-none focus:ring-2 focus:ring-amber-400/20"
+                    className="w-full resize-none rounded-xl border border-[#1F428F]/15 bg-[#EEF0FA] px-4 py-2.5 text-sm text-[#1A1B21] placeholder-[#757780] transition-colors focus:border-[#3B5BA9] focus:bg-[#DBE1FF] focus:outline-none focus:ring-2 focus:ring-[#3B5BA9]/20"
                   />
-                  <p className="mt-1 text-xs text-zinc-500">
+                  <p className="mt-1 text-xs text-[#757780]">
                     Contrarian angles make posts stand out.
                   </p>
                 </div>
@@ -561,7 +561,7 @@ export default function GeneratePage() {
 
               {/* Post goal */}
               <div className="mt-5">
-                <label className="mb-2 block text-sm font-medium text-zinc-200">
+                <label className="mb-2 block text-sm font-medium text-[#1A1B21]">
                   What&apos;s your goal for this post?
                 </label>
                 <div className="flex flex-wrap gap-2">
@@ -578,8 +578,8 @@ export default function GeneratePage() {
                         }
                         className={`rounded-full border px-4 py-1.5 text-sm font-medium transition-colors ${
                           form.postGoal === goal
-                            ? "border-amber-400 bg-amber-400 text-black"
-                            : "border-zinc-700 bg-zinc-800 text-zinc-300 hover:border-amber-400 hover:text-amber-400"
+                            ? "border-[#3B5BA9] bg-[#3B5BA9] text-white"
+                            : "border-[#1F428F]/15 bg-[#EEF0FA] text-[#45464F] hover:border-[#3B5BA9] hover:text-[#3B5BA9]"
                         }`}
                       >
                         {goal}
@@ -592,13 +592,13 @@ export default function GeneratePage() {
 
             {/* Submit */}
             <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-              <p className="text-xs text-zinc-500">
+              <p className="text-xs text-[#757780]">
                 Required fields marked *. Max 1,000 characters each.
               </p>
               <button
                 type="submit"
                 disabled={loading || !isFormValid}
-                className="flex items-center justify-center gap-2 rounded-xl bg-amber-400 px-6 py-2.5 text-sm font-semibold text-black shadow-sm transition-all hover:bg-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-400 focus:ring-offset-2 focus:ring-offset-zinc-900 disabled:cursor-not-allowed disabled:opacity-50 sm:min-w-[180px]"
+                className="flex items-center justify-center gap-2 rounded-xl bg-[#3B5BA9] px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-[#1F428F] focus:outline-none focus:ring-2 focus:ring-[#3B5BA9] focus:ring-offset-2 focus:ring-offset-white disabled:cursor-not-allowed disabled:opacity-50 sm:min-w-[180px]"
               >
                 {loading ? (
                   <>
@@ -631,26 +631,26 @@ export default function GeneratePage() {
 
         {/* Upgrade required banner */}
         {upgradeRequired && (
-          <div className="mt-6 rounded-2xl border border-amber-700 bg-amber-950/40 p-6 text-center">
-            <p className="mb-1 text-lg font-bold text-white">
+          <div className="mt-6 rounded-2xl border border-[#3B5BA9]/40 bg-[#EEF0FA]/40 p-6 text-center">
+            <p className="mb-1 text-lg font-bold text-[#1A1B21]">
               You&apos;ve used all 10 free generations this month
             </p>
-            <p className="mb-5 text-sm text-zinc-400">
+            <p className="mb-5 text-sm text-[#585E71]">
               Upgrade to Pro for unlimited posts. 7-day free trial — no charge today.
             </p>
             <a
               href="/pricing"
-              className="inline-flex items-center gap-2 rounded-xl bg-amber-400 px-7 py-3 text-sm font-bold text-black shadow-lg shadow-amber-400/20 hover:bg-amber-300 transition-colors"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#3B5BA9] px-7 py-3 text-sm font-bold text-white shadow-lg shadow-[#3B5BA9]/20 hover:bg-[#1F428F] transition-colors"
             >
               Start Free Trial →
             </a>
-            <p className="mt-3 text-xs text-zinc-500">$9/month after trial · cancel any time</p>
+            <p className="mt-3 text-xs text-[#757780]">$9/month after trial · cancel any time</p>
           </div>
         )}
 
         {/* Error */}
         {error && (
-          <div className="mt-6 flex items-start gap-3 rounded-xl border border-red-800 bg-red-950/50 px-4 py-3.5 text-sm text-red-400">
+          <div className="mt-6 flex items-start gap-3 rounded-xl border border-red-200 bg-red-50/50 px-4 py-3.5 text-sm text-red-600">
             <svg
               className="mt-0.5 h-4 w-4 shrink-0"
               viewBox="0 0 16 16"
@@ -675,11 +675,11 @@ export default function GeneratePage() {
             <div className="mb-4 flex items-center gap-3">
               <div className="h-5 w-5 animate-spin">
                 <svg viewBox="0 0 24 24" fill="none">
-                  <circle className="opacity-25" cx="12" cy="12" r="10" stroke="#F59E0B" strokeWidth="4" />
-                  <path className="opacity-75" fill="#F59E0B" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
+                  <circle className="opacity-25" cx="12" cy="12" r="10" stroke="#1F428F" strokeWidth="4" />
+                  <path className="opacity-75" fill="#1F428F" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
                 </svg>
               </div>
-              <p className="text-sm font-medium text-amber-400">
+              <p className="text-sm font-medium text-[#3B5BA9]">
                 Crafting your posts with the SLAY Framework…
               </p>
             </div>
@@ -687,17 +687,17 @@ export default function GeneratePage() {
               {[1, 2].map((i) => (
                 <div
                   key={i}
-                  className="h-80 rounded-2xl border border-zinc-800 bg-zinc-900 shadow-sm"
+                  className="h-80 rounded-2xl border border-[#1F428F]/10 bg-white shadow-sm"
                 >
-                  <div className="border-b border-zinc-800 p-5">
-                    <div className="mb-3 h-5 w-24 animate-pulse rounded-full bg-zinc-800" />
-                    <div className="h-4 w-32 animate-pulse rounded bg-zinc-800" />
+                  <div className="border-b border-[#1F428F]/10 p-5">
+                    <div className="mb-3 h-5 w-24 animate-pulse rounded-full bg-[#EEF0FA]" />
+                    <div className="h-4 w-32 animate-pulse rounded bg-[#EEF0FA]" />
                   </div>
                   <div className="space-y-2 p-5">
                     {[90, 75, 60, 85, 50, 70, 40].map((w, j) => (
                       <div
                         key={j}
-                        className="h-3 animate-pulse rounded bg-zinc-800"
+                        className="h-3 animate-pulse rounded bg-[#EEF0FA]"
                         style={{ width: `${w}%` }}
                       />
                     ))}
@@ -713,10 +713,10 @@ export default function GeneratePage() {
           <div ref={resultsRef} className="mt-8">
             <div className="mb-4 flex items-center justify-between">
               <div>
-                <h2 className="text-lg font-semibold text-white">
+                <h2 className="text-lg font-semibold text-[#1A1B21]">
                   Your posts are ready
                 </h2>
-                <p className="text-sm text-zinc-400">
+                <p className="text-sm text-[#585E71]">
                   Pick your favourite. Copy and paste to LinkedIn.
                 </p>
               </div>
@@ -726,7 +726,7 @@ export default function GeneratePage() {
                   setResult(null);
                   setError(null);
                 }}
-                className="text-xs text-zinc-500 hover:text-zinc-200 transition-colors"
+                className="text-xs text-[#757780] hover:text-[#1A1B21] transition-colors"
               >
                 Clear
               </button>
@@ -738,7 +738,7 @@ export default function GeneratePage() {
                 (step) => (
                   <span
                     key={step}
-                    className="rounded-full border border-amber-800 bg-amber-900/30 px-3 py-1 text-xs font-medium text-amber-400"
+                    className="rounded-full border border-[#3B5BA9]/30 bg-[#DBE1FF]/30 px-3 py-1 text-xs font-medium text-[#3B5BA9]"
                   >
                     {step}
                   </span>
@@ -775,19 +775,19 @@ export default function GeneratePage() {
                   variant="rant"
                 />
               ) : (
-                <div className="relative overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900 shadow-sm border-t-2 border-t-red-500">
+                <div className="relative overflow-hidden rounded-2xl border border-[#1F428F]/10 bg-white shadow-sm border-t-2 border-t-red-500">
                   {/* blurred preview rows */}
                   <div className="select-none blur-sm pointer-events-none px-5 py-4 space-y-2" aria-hidden="true">
                     {[85, 70, 90, 55, 75, 60, 80].map((w, i) => (
-                      <div key={i} className="h-3 rounded bg-zinc-700" style={{ width: `${w}%` }} />
+                      <div key={i} className="h-3 rounded bg-[#DBE1FF]" style={{ width: `${w}%` }} />
                     ))}
                   </div>
                   {/* overlay */}
-                  <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-zinc-950/80 px-6 text-center">
+                  <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[#FAF8FF]/80 px-6 text-center">
                     <span className="text-2xl" aria-hidden="true">🔥</span>
                     <div>
-                      <p className="text-sm font-semibold text-white">Rant Post — Pro only</p>
-                      <p className="mt-1 text-xs text-zinc-400">Raw, opinionated, zero-filter. Unlock with a Pro plan.</p>
+                      <p className="text-sm font-semibold text-[#1A1B21]">Rant Post — Pro only</p>
+                      <p className="mt-1 text-xs text-[#585E71]">Raw, opinionated, zero-filter. Unlock with a Pro plan.</p>
                     </div>
                     <a
                       href="/pricing"
@@ -812,7 +812,7 @@ export default function GeneratePage() {
                 ? tips[form.postGoal]
                 : "Post at 12–1 pm on weekdays, or weekend mornings for less competition.";
               return (
-                <div className="mt-6 flex items-start gap-2.5 rounded-xl border border-amber-800 bg-amber-900/20 px-4 py-3 text-sm text-amber-300">
+                <div className="mt-6 flex items-start gap-2.5 rounded-xl border border-[#3B5BA9]/30 bg-[#DBE1FF]/20 px-4 py-3 text-sm text-[#3B5BA9]">
                   <span aria-hidden="true">💡</span>
                   <span>
                     <strong>Best time to post:</strong> {tip}
@@ -826,7 +826,7 @@ export default function GeneratePage() {
               <button
                 type="button"
                 onClick={generatePosts}
-                className="text-sm text-zinc-500 underline-offset-2 hover:text-amber-400 hover:underline transition-colors"
+                className="text-sm text-[#757780] underline-offset-2 hover:text-[#3B5BA9] hover:underline transition-colors"
               >
                 Not satisfied? Regenerate →
               </button>
@@ -834,7 +834,7 @@ export default function GeneratePage() {
 
             {/* Free tier remaining count */}
             {!result.isPro && result.remaining !== undefined && (
-              <div className="mt-3 text-center text-xs text-amber-400">
+              <div className="mt-3 text-center text-xs text-[#3B5BA9]">
                 {result.remaining === 0 ? (
                   <a href="/pricing" className="hover:underline underline-offset-2">
                     You&apos;ve used all free generations. Upgrade to Pro →
@@ -847,17 +847,17 @@ export default function GeneratePage() {
 
             {/* Guest signup nudge — non-blocking, dismissible */}
             {showSignupBanner && !result.isPro && (
-              <div className="mt-4 flex items-center justify-between gap-4 rounded-xl border border-amber-800/60 bg-amber-950/30 px-4 py-3 text-sm text-amber-300">
+              <div className="mt-4 flex items-center justify-between gap-4 rounded-xl border border-[#3B5BA9]/60 bg-[#EEF0FA]/30 px-4 py-3 text-sm text-[#3B5BA9]">
                 <span>
                   💾 Want to save your posts and get unlimited generations?{" "}
-                  <a href="/signup" className="font-semibold text-amber-400 underline-offset-2 hover:underline">
+                  <a href="/signup" className="font-semibold text-[#3B5BA9] underline-offset-2 hover:underline">
                     Create free account →
                   </a>
                 </span>
                 <button
                   type="button"
                   onClick={() => setShowSignupBanner(false)}
-                  className="shrink-0 text-amber-600 transition-colors hover:text-amber-400"
+                  className="shrink-0 text-[#1F428F] transition-colors hover:text-[#3B5BA9]"
                   aria-label="Dismiss"
                 >
                   <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
@@ -872,16 +872,16 @@ export default function GeneratePage() {
 
       {/* Toast */}
       {toast && (
-        <div className="fixed bottom-6 left-1/2 z-50 -translate-x-1/2 rounded-lg border border-zinc-700 bg-zinc-800 px-4 py-2.5 text-sm font-medium text-white shadow-lg">
+        <div className="fixed bottom-6 left-1/2 z-50 -translate-x-1/2 rounded-lg border border-[#1F428F]/15 bg-[#EEF0FA] px-4 py-2.5 text-sm font-medium text-[#1A1B21] shadow-lg">
           {toast}
         </div>
       )}
 
       {/* Footer strip */}
-      <div className="mt-auto border-t border-zinc-800 py-4 text-center text-xs text-zinc-500">
+      <div className="mt-auto border-t border-[#1F428F]/10 py-4 text-center text-xs text-[#757780]">
         <p>
           Powered by Claude AI · SLAY Framework ·{" "}
-          <a href="/" className="hover:text-amber-400 transition-colors">
+          <a href="/" className="hover:text-[#3B5BA9] transition-colors">
             SLAYWriter
           </a>
         </p>

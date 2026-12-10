@@ -54,7 +54,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="scroll-smooth" suppressHydrationWarning>
-      <body className={`${inter.variable} ${jakarta.variable} ${caveat.variable} font-sans antialiased bg-black text-zinc-100`}>
+      <body className={`${inter.variable} ${jakarta.variable} ${caveat.variable} font-sans antialiased bg-[#FAF8FF] text-[#1A1B21]`}>
         {children}
         <Analytics />
         <GoogleAnalytics />

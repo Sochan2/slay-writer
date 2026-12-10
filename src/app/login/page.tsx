@@ -42,37 +42,37 @@ function LoginContent() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-zinc-950 px-4">
+    <div className="flex min-h-screen flex-col items-center justify-center bg-[#FAF8FF] px-4">
       {/* Logo */}
       <Link href="/" className="mb-8 flex items-center gap-2">
-        <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-amber-400 text-black">
+        <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#3B5BA9] text-white">
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
             <path d="M3 4h10M3 8h7M3 12h5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
           </svg>
         </div>
-        <span className="text-base font-semibold tracking-tight text-white">
-          SLAY<span className="text-amber-400">Writer</span>
+        <span className="text-base font-semibold tracking-tight text-[#1A1B21]">
+          SLAY<span className="text-[#3B5BA9]">Writer</span>
         </span>
       </Link>
 
       <ShineBorder
-        color={["#FBBF24", "#F59E0B", "#D97706"]}
+        color={["#3B5BA9", "#1F428F", "#4FD8EB"]}
         duration={6}
         borderWidth={1.5}
         className="w-full max-w-sm"
       >
-        <div className="relative overflow-hidden rounded-2xl bg-zinc-900 p-8 shadow-xl">
+        <div className="relative overflow-hidden rounded-2xl bg-white p-8 shadow-xl">
           {/* BorderBeam inside the card */}
-          <BorderBeam duration={10} colorFrom="#FBBF24" colorTo="#F59E0B" />
+          <BorderBeam duration={10} colorFrom="#3B5BA9" colorTo="#1F428F" />
 
-          <h1 className="mb-1 text-xl font-bold text-white">Welcome back</h1>
-          <p className="mb-6 text-sm text-zinc-400">
+          <h1 className="mb-1 text-xl font-bold text-[#1A1B21]">Welcome back</h1>
+          <p className="mb-6 text-sm text-[#585E71]">
             Sign in to save and manage your posts
           </p>
 
           {/* Error */}
           {error && (
-            <div className="mb-4 flex items-start gap-2 rounded-lg border border-red-800 bg-red-950/50 px-3 py-2.5 text-sm text-red-400">
+            <div className="mb-4 flex items-start gap-2 rounded-lg border border-red-200 bg-red-50/50 px-3 py-2.5 text-sm text-red-600">
               <svg className="mt-0.5 h-4 w-4 shrink-0" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                 <circle cx="8" cy="8" r="7" stroke="currentColor" strokeWidth="1.5" />
                 <path d="M8 5v3M8 11v.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
@@ -86,7 +86,7 @@ function LoginContent() {
             type="button"
             onClick={handleGoogleLogin}
             disabled={googleLoading}
-            className="flex w-full items-center justify-center gap-3 rounded-xl border border-zinc-700 bg-white px-4 py-2.5 text-sm font-medium text-black transition-colors hover:bg-zinc-100 disabled:cursor-not-allowed disabled:opacity-50"
+            className="flex w-full items-center justify-center gap-3 rounded-xl border border-[#1F428F]/15 bg-white px-4 py-2.5 text-sm font-medium text-[#1A1B21] transition-colors hover:bg-[#EEF0FA] disabled:cursor-not-allowed disabled:opacity-50"
           >
             {googleLoading ? (
               <Spinner />

@@ -141,15 +141,15 @@ export default function SavedPage() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-zinc-950">
+    <div className="flex min-h-screen flex-col bg-[#FAF8FF]">
       <Navbar />
 
       <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-10 sm:px-6">
         {/* Header */}
         <div className="mb-6 flex items-center gap-3">
-          <h1 className="text-2xl font-bold text-white">Saved Posts</h1>
+          <h1 className="text-2xl font-bold text-[#1A1B21]">Saved Posts</h1>
           {filteredPosts.length > 0 && (
-            <span className="rounded-full bg-amber-400 px-2.5 py-0.5 text-xs font-bold text-black">
+            <span className="rounded-full bg-[#3B5BA9] px-2.5 py-0.5 text-xs font-bold text-white">
               {filteredPosts.length}
             </span>
           )}
@@ -157,12 +157,12 @@ export default function SavedPage() {
 
         {/* Guest banner */}
         {!isLoggedIn && !loading && showGuestBanner && (
-          <div className="mb-6 flex items-start justify-between gap-4 rounded-xl border border-amber-700 bg-amber-950/30 px-4 py-3 text-sm text-amber-300">
+          <div className="mb-6 flex items-start justify-between gap-4 rounded-xl border border-[#3B5BA9]/40 bg-[#EEF0FA]/30 px-4 py-3 text-sm text-[#3B5BA9]">
             <span>
               ☁️ Posts saved locally only.{" "}
               <Link
                 href="/login"
-                className="font-semibold text-amber-400 underline-offset-2 hover:underline"
+                className="font-semibold text-[#3B5BA9] underline-offset-2 hover:underline"
               >
                 Sign in with Google →
               </Link>{" "}
@@ -171,7 +171,7 @@ export default function SavedPage() {
             <button
               type="button"
               onClick={() => setShowGuestBanner(false)}
-              className="shrink-0 text-amber-600 transition-colors hover:text-amber-400"
+              className="shrink-0 text-[#1F428F] transition-colors hover:text-[#3B5BA9]"
               aria-label="Dismiss"
             >
               <svg
@@ -201,8 +201,8 @@ export default function SavedPage() {
               onClick={() => setFilter(tab)}
               className={`rounded-full px-4 py-1.5 text-sm font-medium capitalize transition-colors ${
                 filter === tab
-                  ? "bg-amber-400 text-black"
-                  : "border border-zinc-700 text-zinc-400 hover:border-zinc-500 hover:text-white"
+                  ? "bg-[#3B5BA9] text-white"
+                  : "border border-[#1F428F]/15 text-[#585E71] hover:border-[#1F428F]/35 hover:text-[#1A1B21]"
               }`}
             >
               {tab === "all" ? "All" : tab.charAt(0).toUpperCase() + tab.slice(1)}
@@ -216,16 +216,16 @@ export default function SavedPage() {
             {[1, 2, 3].map((i) => (
               <div
                 key={i}
-                className="h-28 animate-pulse rounded-2xl bg-zinc-900"
+                className="h-28 animate-pulse rounded-2xl bg-white"
               />
             ))}
           </div>
         ) : filteredPosts.length === 0 ? (
           <div className="py-16 text-center">
-            <p className="mb-3 text-zinc-400">No saved posts yet.</p>
+            <p className="mb-3 text-[#585E71]">No saved posts yet.</p>
             <Link
               href="/generate"
-              className="text-sm font-semibold text-amber-400 underline-offset-2 hover:underline"
+              className="text-sm font-semibold text-[#3B5BA9] underline-offset-2 hover:underline"
             >
               Generate your first post →
             </Link>
@@ -241,9 +241,9 @@ export default function SavedPage() {
               return (
                 <div
                   key={post.id}
-                  className={`overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900 border-t-2 ${
+                  className={`overflow-hidden rounded-2xl border border-[#1F428F]/10 bg-white border-t-2 ${
                     post.type === "authority"
-                      ? "border-t-amber-400"
+                      ? "border-t-[#3B5BA9]"
                       : "border-t-emerald-500"
                   }`}
                 >
@@ -258,27 +258,27 @@ export default function SavedPage() {
                           <span
                             className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ${
                               post.type === "authority"
-                                ? "bg-amber-900/50 text-amber-400 ring-1 ring-amber-700"
-                                : "bg-emerald-900/50 text-emerald-400 ring-1 ring-emerald-700"
+                                ? "bg-[#DBE1FF]/50 text-[#3B5BA9] ring-1 ring-[#3B5BA9]/40"
+                                : "bg-emerald-50/50 text-emerald-700 ring-1 ring-emerald-200"
                             }`}
                           >
                             {post.type === "authority" ? "Authority" : "Relatable"}
                           </span>
-                          <span className="text-xs text-zinc-500">
+                          <span className="text-xs text-[#757780]">
                             {timeAgo(post.savedAt)}
                           </span>
                         </div>
-                        <p className="truncate text-sm font-medium text-white">
+                        <p className="truncate text-sm font-medium text-[#1A1B21]">
                           {post.topic}
                         </p>
                         {!isExpanded && (
-                          <p className="mt-1 line-clamp-2 text-xs text-zinc-400">
+                          <p className="mt-1 line-clamp-2 text-xs text-[#585E71]">
                             {preview}
                           </p>
                         )}
                       </div>
                       <svg
-                        className={`h-4 w-4 shrink-0 text-zinc-500 transition-transform ${
+                        className={`h-4 w-4 shrink-0 text-[#757780] transition-transform ${
                           isExpanded ? "rotate-180" : ""
                         }`}
                         viewBox="0 0 16 16"
@@ -297,8 +297,8 @@ export default function SavedPage() {
                   </button>
 
                   {isExpanded && (
-                    <div className="border-t border-zinc-800 px-5 pb-4 pt-3">
-                      <pre className="mb-4 whitespace-pre-wrap font-sans text-sm leading-relaxed text-zinc-200">
+                    <div className="border-t border-[#1F428F]/10 px-5 pb-4 pt-3">
+                      <pre className="mb-4 whitespace-pre-wrap font-sans text-sm leading-relaxed text-[#1A1B21]">
                         {post.content}
                       </pre>
                       <div className="flex items-center gap-2">
@@ -308,7 +308,7 @@ export default function SavedPage() {
                           className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all ${
                             copiedId === post.id
                               ? "bg-emerald-600 text-white"
-                              : "bg-amber-400 text-black hover:bg-amber-500"
+                              : "bg-[#3B5BA9] text-white hover:bg-[#1F428F]"
                           }`}
                         >
                           {copiedId === post.id ? "✓ Copied!" : "Copy"}
@@ -316,7 +316,7 @@ export default function SavedPage() {
                         <button
                           type="button"
                           onClick={() => handleDelete(post)}
-                          className="flex items-center gap-1.5 rounded-lg border border-zinc-700 px-3 py-1.5 text-xs font-medium text-zinc-400 transition-colors hover:border-red-800 hover:text-red-400"
+                          className="flex items-center gap-1.5 rounded-lg border border-[#1F428F]/15 px-3 py-1.5 text-xs font-medium text-[#585E71] transition-colors hover:border-red-200 hover:text-red-600"
                         >
                           Delete
                         </button>

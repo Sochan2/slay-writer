@@ -32,7 +32,9 @@ const span = (p: number, from: number, to: number) => clamp01((p - from) / (to -
  * scrolls in inside a second circle that opens a step behind, leaving a ring of colour.
  *
  * Each child is one section; every child after the first gets the transition.
- * With prefers-reduced-motion there is no smoothing and no transition: sections just scroll.
+ * Only on screens with a mouse or trackpad, at least tablet-wide, and without
+ * prefers-reduced-motion. On phones and touch-only devices, and for reduced motion, there
+ * is no smoothing and no transition: sections just scroll.
  */
 export function CircleScrollReveal({ children }: { children: ReactNode }) {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -42,7 +44,7 @@ export function CircleScrollReveal({ children }: { children: ReactNode }) {
     if (!root) return;
 
     const mm = gsap.matchMedia();
-    mm.add("(prefers-reduced-motion: no-preference)", () => {
+    mm.add("(prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) and (min-width: 768px)", () => {
       // ── Smooth scrolling, driven by GSAP's ticker so ScrollTrigger stays in step ──
       const lenis = new Lenis({ lerp: 0.08, wheelMultiplier: 0.9 });
       lenis.on("scroll", ScrollTrigger.update);

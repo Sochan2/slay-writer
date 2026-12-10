@@ -50,9 +50,8 @@ export function Navbar() {
     return () => window.removeEventListener("slay-post-saved", refresh);
   }, []);
 
-  // The landing page is light (hero beams, light sections), so its glass uses the light tone.
-  // The app pages are dark, so theirs stays dark glass with white text.
-  const onLight = isLanding;
+  // Every page is light Classic Indigo now, so the nav always uses its light glass.
+  const onLight = true;
 
   async function handleLogout() {
     const supabase = createClient();
