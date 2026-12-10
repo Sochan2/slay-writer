@@ -1,4 +1,16 @@
 @import "tailwindcss";
+@import "lenis/dist/lenis.css";
+/* Explicit source so Tailwind registers src/ as a watched dir; without it,
+   Turbopack never re-runs PostCSS when a component adds new classes. */
+@source "../";
+
+@theme {
+  --animate-aurora: aurora 60s linear infinite;
+  @keyframes aurora {
+    from { background-position: 50% 50%, 50% 50%; }
+    to   { background-position: 350% 50%, 350% 50%; }
+  }
+}
 
 :root {
   --background: #000000;
@@ -9,7 +21,15 @@
   --color-main-2: #E6B635;
   --color-accent: #3583E6;
   --color-secondary: #E6C281;
+
+  /* Section backgrounds, alternating down the landing page.
+     --section-bg-alt is a placeholder: swap it for the final colour. */
+  --section-bg: #FAF8FF;      /* Classic Indigo surface */
+  --section-bg-alt: #EEF0FA;  /* placeholder, between surface and primary container */
 }
+
+.bg-section { background-color: var(--section-bg); }
+.bg-section-alt { background-color: var(--section-bg-alt); }
 
 body {
   background: var(--background);
@@ -22,6 +42,49 @@ body {
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
+}
+
+/* Display font for headings (Plus Jakarta Sans, set in layout.tsx) */
+.font-display {
+  font-family: var(--font-display), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* ── Nav: liquid glass pill ─────────────────────────────────────────────────── */
+/* Dark tone (app pages): clear glass over black, white text. */
+.nav-glass {
+  position: relative;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.05) 100%);
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.06),
+    inset 0 0 24px rgba(255, 255, 255, 0.04),
+    0 12px 32px -14px rgba(0, 0, 0, 0.6);
+}
+/* Specular rim: bright on the top-left and bottom-right edges, like light caught in glass */
+.nav-glass::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, 0) 70%, rgba(255, 255, 255, 0.4));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+/* Light tone (landing page): milky glass over the light hero, ink text. */
+.nav-glass--light {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.5) 100%);
+  border-color: rgba(255, 255, 255, 0.85);
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    inset 0 -1px 0 rgba(59, 91, 169, 0.08),
+    inset 0 0 24px rgba(219, 225, 255, 0.35),
+    0 14px 34px -16px rgba(31, 66, 143, 0.35);
 }
 
 /* Caveat handwriting font */
@@ -105,3 +168,332 @@ body {
   background-color: #3f3f46;
   border-radius: 3px;
 }
+
+/* ── Hero: light beams + liquid glass (Classic Indigo, light) ─────────────── */
+/* Tokens: primary #3B5BA9, primary-container #DBE1FF, tertiary #006874,
+   surface #FAF8FF, surface-container #EEEDF4, outline #757780 */
+
+/* Soft indigo haze over the light surface */
+.hero-glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 55% 60% at 0% 0%, rgba(180, 197, 255, 0.75), transparent 70%),
+    radial-gradient(ellipse 55% 60% at 100% 0%, rgba(180, 197, 255, 0.75), transparent 70%),
+    radial-gradient(ellipse 70% 45% at 50% 0%, rgba(219, 225, 255, 0.9), transparent 75%),
+    linear-gradient(180deg, #E9ECFF 0%, #F3F3FF 45%, #FAF8FF 100%);
+}
+
+/* White light shafts fanning in from the top corners */
+.hero-beam {
+  position: absolute;
+  top: -30%;
+  height: 150%;
+  transform-origin: top center;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.35) 25%,
+    rgba(255, 255, 255, 0.75) 50%,
+    rgba(255, 255, 255, 0.35) 75%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(to bottom, black 0%, black 30%, transparent 85%);
+  mask-image: linear-gradient(to bottom, black 0%, black 30%, transparent 85%);
+  filter: blur(18px);
+  animation: beam-sway 16s ease-in-out infinite alternate;
+}
+.hero-beam--l1 { left: -6%; width: 320px; rotate: -32deg; }
+.hero-beam--l2 { left: 10%; width: 140px; rotate: -24deg; opacity: 0.8; animation-delay: -5s; }
+.hero-beam--l3 { left: 24%; width: 240px; rotate: -14deg; opacity: 0.55; animation-delay: -9s; }
+.hero-beam--r1 { right: -6%; width: 320px; rotate: 32deg; }
+.hero-beam--r2 { right: 10%; width: 140px; rotate: 24deg; opacity: 0.8; animation-delay: -7s; }
+.hero-beam--r3 { right: 24%; width: 240px; rotate: 14deg; opacity: 0.55; animation-delay: -11s; }
+
+@keyframes beam-sway {
+  from { transform: translateX(-12px); }
+  to   { transform: translateX(12px); }
+}
+
+/* Frosted white panel */
+.liquid-glass {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.82) 0%, rgba(255, 255, 255, 0.55) 55%, rgba(238, 237, 244, 0.6) 100%);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    inset 0 -1px 0 rgba(59, 91, 169, 0.08),
+    0 30px 80px -40px rgba(31, 66, 143, 0.35);
+}
+
+/* Clear liquid-glass bubble */
+.liquid-orb {
+  position: relative;
+  width: 104px;
+  height: 104px;
+  border-radius: 9999px;
+  background:
+    radial-gradient(circle at 50% 115%, rgba(219, 225, 255, 0.95) 0%, rgba(180, 197, 255, 0.55) 30%, transparent 58%),
+    radial-gradient(circle at 50% 40%, rgba(255, 255, 255, 0.15) 0%, rgba(180, 197, 255, 0.35) 55%, rgba(90, 120, 196, 0.55) 100%);
+  backdrop-filter: blur(6px) saturate(160%);
+  -webkit-backdrop-filter: blur(6px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    inset 10px 12px 22px rgba(255, 255, 255, 0.75),
+    inset -10px -14px 26px rgba(59, 91, 169, 0.35),
+    inset 0 0 0 4px rgba(255, 255, 255, 0.18),
+    0 22px 44px -18px rgba(31, 66, 143, 0.45),
+    0 0 70px rgba(180, 197, 255, 0.45);
+}
+/* Curved reflection along the upper-left rim */
+.liquid-orb::before {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border-radius: 9999px;
+  border-top: 3px solid rgba(255, 255, 255, 0.95);
+  border-left: 3px solid rgba(255, 255, 255, 0.55);
+  border-right: 3px solid transparent;
+  border-bottom: 3px solid transparent;
+  transform: rotate(-18deg);
+  filter: blur(0.6px);
+}
+/* Refracted ripples pooling at the bottom */
+.liquid-orb::after {
+  content: "";
+  position: absolute;
+  left: 20%;
+  right: 20%;
+  bottom: 11%;
+  height: 20%;
+  border-radius: 9999px;
+  border-top: 1.5px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 -5px 0 -3px rgba(255, 255, 255, 0.45);
+  filter: blur(0.4px);
+}
+
+.liquid-orb--sm { width: 40px; height: 40px; box-shadow: inset 4px 5px 9px rgba(255,255,255,.75), inset -4px -6px 10px rgba(59,91,169,.35), 0 8px 18px -8px rgba(31,66,143,.45); }
+.liquid-orb--sm::before { inset: 4px; border-top-width: 1.5px; border-left-width: 1.5px; }
+.liquid-orb--sm::after { border-top-width: 1px; box-shadow: none; }
+.liquid-orb--xs { width: 24px; height: 24px; box-shadow: inset 2px 3px 5px rgba(255,255,255,.75), inset -2px -3px 6px rgba(59,91,169,.35); }
+.liquid-orb--xs::before { inset: 2px; border-top-width: 1px; border-left-width: 1px; }
+.liquid-orb--xs::after { display: none; }
+
+/* Glossy primary button */
+.liquid-button {
+  background: linear-gradient(180deg, #5A78C4 0%, #3B5BA9 55%, #1F428F 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    inset 0 -2px 0 rgba(0, 42, 119, 0.35),
+    0 14px 30px -10px rgba(59, 91, 169, 0.65);
+}
+.liquid-button:hover {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    inset 0 -2px 0 rgba(0, 42, 119, 0.35),
+    0 18px 36px -10px rgba(59, 91, 169, 0.75);
+}
+
+/* White glass secondary button */
+.liquid-glass-button {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(117, 119, 128, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 1), 0 8px 24px -14px rgba(31, 66, 143, 0.3);
+}
+.liquid-glass-button:hover { background: rgba(255, 255, 255, 0.95); }
+
+/* Right panel: indigo sky (aurora sits on top of this ground) */
+.hero-sky {
+  background:
+    radial-gradient(ellipse 60% 35% at 70% 0%, rgba(255, 255, 255, 0.45), transparent 70%),
+    linear-gradient(180deg, #3B5BA9 0%, #5A78C4 22%, #8FA6EB 50%, #B4C5FF 75%, #DBE1FF 100%);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    0 30px 80px -40px rgba(31, 66, 143, 0.45);
+}
+/* Soft clouds drifting low across the sky */
+.hero-clouds {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 38% 14% at 18% 78%, rgba(255, 255, 255, 0.85), transparent 70%),
+    radial-gradient(ellipse 30% 11% at 62% 88%, rgba(255, 255, 255, 0.8), transparent 70%),
+    radial-gradient(ellipse 26% 9% at 92% 70%, rgba(255, 255, 255, 0.6), transparent 70%),
+    radial-gradient(ellipse 22% 7% at 30% 22%, rgba(255, 255, 255, 0.35), transparent 70%),
+    radial-gradient(ellipse 18% 6% at 85% 30%, rgba(255, 255, 255, 0.3), transparent 70%);
+  filter: blur(10px);
+  animation: cloud-drift 40s ease-in-out infinite alternate;
+}
+@keyframes cloud-drift {
+  from { transform: translateX(-3%); }
+  to   { transform: translateX(3%); }
+}
+
+/* Dotted light, like dust in the sky */
+.hero-sky-dots {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.7) 1px, transparent 1.4px);
+  background-size: 16px 16px;
+  mask-image: radial-gradient(ellipse 75% 65% at 30% 40%, black, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 30% 40%, black, transparent 75%);
+}
+
+/* Frosted glass card that holds the product mockup */
+.liquid-frame {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.18));
+  backdrop-filter: blur(24px) saturate(170%);
+  -webkit-backdrop-filter: blur(24px) saturate(170%);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 -1px 0 rgba(59, 91, 169, 0.12),
+    0 40px 90px -30px rgba(0, 42, 119, 0.45);
+}
+/* Glass sheen laid over the screenshot */
+.liquid-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background:
+    linear-gradient(115deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.06) 28%, transparent 45%),
+    linear-gradient(180deg, transparent 70%, rgba(180, 197, 255, 0.18) 100%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+}
+/* Small glass pill (status bar under the mockup) */
+.liquid-pill {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: inset 0 1px 0 #ffffff, 0 10px 30px -14px rgba(0, 42, 119, 0.4);
+}
+
+/* ── How it works: dark glass on the glowing cards ─────────────────────────── */
+.glass-chip {
+  background: rgba(18, 19, 24, 0.42);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    0 12px 30px -12px rgba(0, 0, 0, 0.55);
+}
+
+/* Dashed connector with light pulsing along it */
+.dash-flow {
+  stroke: rgba(255, 255, 255, 0.6);
+  stroke-width: 1.25;
+  stroke-dasharray: 4 4;
+  animation: dash-flow 1.6s linear infinite;
+}
+@keyframes dash-flow {
+  to { stroke-dashoffset: -16; }
+}
+
+/* ── Features: integration hub ─────────────────────────────────────────────── */
+/* Faint dot grid that fades out toward the edges */
+.hub-dots {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(59, 91, 169, 0.16) 1px, transparent 1.4px);
+  background-size: 18px 18px;
+  mask-image: radial-gradient(ellipse 60% 60% at 50% 50%, #000 30%, transparent 75%);
+}
+.hub-line { stroke: rgba(59, 91, 169, 0.28); stroke-width: 1.25; fill: none; }
+.hub-line--faint { stroke: rgba(59, 91, 169, 0.12); }
+/* Short bright dash travelling along a connector (paths use pathLength=100) */
+.hub-pulse {
+  fill: none;
+  stroke: #3B5BA9;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 8 92;
+  animation: hub-pulse 3.2s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+.hub-pulse--out { stroke: #006874; animation-direction: reverse; }
+@keyframes hub-pulse {
+  from { stroke-dashoffset: 8; }
+  to   { stroke-dashoffset: -100; }
+}
+/* White node around each icon */
+.hub-node {
+  background: radial-gradient(circle at 50% 35%, #ffffff 55%, #F4F5FC 100%);
+  border: 1px solid rgba(117, 119, 128, 0.16);
+  box-shadow:
+    0 0 0 6px rgba(255, 255, 255, 0.55),
+    0 0 0 7px rgba(59, 91, 169, 0.08),
+    0 12px 26px -14px rgba(31, 66, 143, 0.4);
+}
+/* Faded glass tiles scattered in the background */
+.hub-tile {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.75), rgba(219, 225, 255, 0.35));
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 10px 30px -18px rgba(31, 66, 143, 0.35);
+}
+/* Centre mark: dark indigo tile behind a glass tile */
+.hub-core-back {
+  background: linear-gradient(150deg, #1F428F 0%, #142E6B 100%);
+  box-shadow: 0 20px 50px -14px rgba(31, 66, 143, 0.7);
+}
+.hub-core-front {
+  background: linear-gradient(150deg, rgba(90, 120, 196, 0.72), rgba(59, 91, 169, 0.5) 60%, rgba(180, 197, 255, 0.55));
+  backdrop-filter: blur(10px) saturate(150%);
+  -webkit-backdrop-filter: blur(10px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 18px 40px -16px rgba(31, 66, 143, 0.6);
+}
+.hub-glow {
+  background: radial-gradient(circle, rgba(59, 91, 169, 0.45) 0%, rgba(143, 166, 235, 0.25) 35%, transparent 70%);
+  animation: hub-breathe 5s ease-in-out infinite;
+}
+@keyframes hub-breathe {
+  0%, 100% { opacity: 0.75; transform: scale(1); }
+  50%      { opacity: 1;    transform: scale(1.08); }
+}
+/* Navy-to-indigo pill button (reference "Learn more") */
+.indigo-button {
+  background: linear-gradient(100deg, #1F428F 0%, #2C4F9E 45%, #3B5BA9 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 14px 30px -14px rgba(31, 66, 143, 0.75);
+}
+.indigo-button:hover {
+  background: linear-gradient(100deg, #1F428F 0%, #3B5BA9 55%, #5A78C4 100%);
+}
+
+/* ── Testimonials: marquee (extra bottom padding keeps card shadows unclipped)  */
+.marquee {
+  display: flex;
+  overflow: hidden;
+  gap: var(--gap);
+  padding: 1rem 0.5rem 2.5rem;
+}
+.marquee-track {
+  display: flex;
+  flex-shrink: 0;
+  justify-content: space-around;
+  gap: var(--gap);
+  animation: marquee var(--duration) linear infinite;
+}
+.marquee--reverse .marquee-track { animation-direction: reverse; }
+.marquee--pause:hover .marquee-track { animation-play-state: paused; }
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(calc(-100% - var(--gap))); }
+}
+/* Edge fades into the section background */
+.marquee-fade-l { background: linear-gradient(to right, var(--section-bg), transparent); }
+.marquee-fade-r { background: linear-gradient(to left, var(--section-bg), transparent); }
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation-play-state: paused; }
+  .hero-beam, .hero-clouds, .dash-flow, .hub-pulse, .hub-glow { animation: none; }
+  .hub-pulse { display: none; }
+}
+
